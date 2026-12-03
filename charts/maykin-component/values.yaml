@@ -204,7 +204,6 @@ ingress:
   enabled: false
   # -- Extra annotations for the Ingress
   annotations: {}
-    # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   # -- IngressClass name
   className: ""

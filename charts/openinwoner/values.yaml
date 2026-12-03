@@ -225,7 +225,6 @@ service:
 ingress:
   enabled: false
   annotations: {}
-    # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   className: ""
   # -- ingress hosts
@@ -1444,19 +1443,15 @@ eck-elasticsearch:
   # - AWS:   https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html
   # - GCP:   https://cloud.google.com/kubernetes-engine/docs/concepts/ingress
   # - Azure: https://learn.microsoft.com/en-us/azure/aks/app-routing
-  # - Nginx: https://kubernetes.github.io/ingress-nginx/
   #
   ingress:
     enabled: false
 
     # Annotations that will be applied to the Ingress resource. Note that some ingress controllers are controlled via annotations.
     #
-    # Nginx Annotations: https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/
-    #
     # Common annotations:
     #   kubernetes.io/ingress.class: gce          # Configures the Ingress resource to use the GCE ingress controller and create an external Application Load Balancer.
     #   kubernetes.io/ingress.class: gce-internal # Configures the Ingress resource to use the GCE ingress controller and create an internal Application Load Balancer.
-    #   kubernetes.io/ingress.class: nginx        # Configures the Ingress resource to use the NGINX ingress controller.
     #
     annotations: {}
 
@@ -1492,12 +1487,11 @@ eck-elasticsearch:
     # TLS defines whether TLS will be enabled on the Ingress resource.
     #
     # *NOTE* Many Cloud Service Providers handle TLS in a custom manner, and as such, it is recommended to consult their documentation.
-    # Notably GKE and Nginx Ingress Controllers seems to respect the Ingress TLS settings, AKS and EKS ignore it.
+    # Notably GKE seems to respect the Ingress TLS settings, AKS and EKS ignore it.
     #
     # - AKS:   https://learn.microsoft.com/en-us/azure/aks/app-routing-dns-ssl
     # - GKE:   https://cloud.google.com/kubernetes-engine/docs/concepts/ingress#options_for_providing_ssl_certificates
     # - EKS:   https://aws.amazon.com/blogs/containers/serve-distinct-domains-with-tls-powered-by-acm-on-amazon-eks/
-    # - Nginx: https://kubernetes.github.io/ingress-nginx/user-guide/tls/
     #
     # Kubernetes ingress TLS documentation:
     # ref: https://kubernetes.io/docs/concepts/services-networking/ingress/#tls

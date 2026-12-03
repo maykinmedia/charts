@@ -303,7 +303,7 @@ matches the expected manifest for Open VTB:
       name: RELEASE-NAME-openvtb
       namespace: NAMESPACE
     spec:
-      ingressClassName: nginx
+      ingressClassName: example
       rules:
         - host: openvtb-dev.test.opengem.nl
           http:

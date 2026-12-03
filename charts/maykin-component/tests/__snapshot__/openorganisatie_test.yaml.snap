@@ -303,7 +303,7 @@ matches the expected manifest for Open Organisatie:
       name: RELEASE-NAME-openorganisatie
       namespace: NAMESPACE
     spec:
-      ingressClassName: nginx
+      ingressClassName: example
       rules:
         - host: openorganisatie-dev.test.opengem.nl
           http:
