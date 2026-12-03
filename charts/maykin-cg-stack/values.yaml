@@ -106,7 +106,6 @@ openzaak:
   ingress:
     enabled: false
     annotations: {}
-      # kubernetes.io/ingress.class: nginx
       # kubernetes.io/tls-acme: "true"
     className: ""
     # -- ingress hosts
@@ -482,7 +481,6 @@ opennotificaties:
   ingress:
     enabled: false
     annotations: {}
-      # kubernetes.io/ingress.class: nginx
       # kubernetes.io/tls-acme: "true"
     className: ""
     # -- ingress hosts
