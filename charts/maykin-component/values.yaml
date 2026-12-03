@@ -222,6 +222,31 @@ ingress:
   #    hosts:
   #      - application.gemeente.nl
 
+httpRoute:
+  # -- Create a Gateway API HTTPRoute for the application. Requires the Gateway API CRDs and an existing Gateway in the cluster; this chart does not install either.
+  enabled: false
+  # -- Extra annotations for the HTTPRoute
+  annotations: {}
+  # -- Extra labels for the HTTPRoute
+  additionalLabels: {}
+  # -- Gateway(s) the HTTPRoute attaches to (required when enabled)
+  parentRefs: []
+  #  - name: my-gateway
+  #    namespace: gateway-system
+  #    sectionName: https
+  # -- Hostnames the HTTPRoute matches
+  hostnames: []
+  #  - application.gemeente.nl
+  # -- Custom routing rules. When empty, all paths are routed to the application Service.
+  rules: []
+  #  - matches:
+  #      - path:
+  #          type: PathPrefix
+  #          value: /
+  #    backendRefs:
+  #      - name: application
+  #        port: 80
+
 # -- Specify extra ingresses, for example if you have multiple ingress classes
 extraIngress: []
 # e.g:

@@ -38,6 +38,25 @@ And is linted with:
 helm lint maykin-component
 ```
 
+## Exposing the application
+
+The chart can expose the application with a Kubernetes `Ingress` (`ingress.enabled`) or a Gateway API `HTTPRoute` (`httpRoute.enabled`). Both are disabled by default.
+
+The `HTTPRoute` attaches to an existing Gateway, set in `httpRoute.parentRefs`. The chart does not install the Gateway API CRDs, a Gateway controller or a `Gateway`; those are part of the cluster setup. Without custom `httpRoute.rules`, all paths are routed to the application Service.
+
+```yaml
+ingress:
+  enabled: false
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: my-gateway
+      namespace: gateway-system
+      sectionName: https
+  hostnames:
+    - application.gemeente.nl
+```
+
 ## Chart Dependencies
 
 ## Requirements
@@ -76,11 +95,13 @@ helm lint maykin-component
 | azureVaultSecret.objectName | string | `""` | Name of the Multi Key Value Secret in the vault |
 | azureVaultSecret.secretName | string | `"{{ .Values.existingSecret }}"` | Target secret name; you must also set .Values.existingSecret |
 | azureVaultSecret.vaultName | string | `nil` | Name of the Azure Key Vault; setting this creates the AzureVaultSecret resource |
-| beat.enabled | bool | `true` | Enable the Celery beat (scheduler) deployment |
+| beat.additionalLabels | object | `{}` |  |
+| beat.annotations | object | `{}` |  |
+| beat.enabled | bool | `false` | Enable the Celery beat (scheduler) deployment |
 | beat.livenessProbe | object | `{}` |  |
 | beat.podLabels | object | `{}` |  |
 | beat.readinessProbe | object | `{}` |  |
-| beat.replicaCount | int | `1` |  |
+| beat.replicaCount | int | `1` | Number of beat replicas. Celery beat is a singleton scheduler: keep this at 1, otherwise every periodic task will be scheduled multiple times. |
 | beat.resources | object | `{}` |  |
 | chartVersionOverride | string | `""` | Override the chart version label used on resources |
 | componentOverride | string | `""` | Override the "app.kubernetes.io/component" label value |
@@ -114,7 +135,7 @@ helm lint maykin-component
 | flower.autoscaling.minReplicas | int | `1` |  |
 | flower.autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | flower.autoscaling.targetMemoryUtilizationPercentage | int | `80` |  |
-| flower.enabled | bool | `true` | Enable the Flower (Celery monitoring UI) deployment |
+| flower.enabled | bool | `false` | Enable the Flower (Celery monitoring UI) deployment |
 | flower.livenessProbe.failureThreshold | int | `6` |  |
 | flower.livenessProbe.initialDelaySeconds | int | `60` |  |
 | flower.livenessProbe.periodSeconds | int | `10` |  |
@@ -133,6 +154,12 @@ helm lint maykin-component
 | global.configuration.overwrite | bool | `true` | Whether the setup-configuration job is allowed to overwrite existing config |
 | global.configuration.secrets | object | `{}` |  |
 | global.settings.databaseHost | string | `""` | Global database host, overrides settings.database.host when set |
+| httpRoute.additionalLabels | object | `{}` | Extra labels for the HTTPRoute |
+| httpRoute.annotations | object | `{}` | Extra annotations for the HTTPRoute |
+| httpRoute.enabled | bool | `false` | Create a Gateway API HTTPRoute for the application. Requires the Gateway API CRDs and an existing Gateway in the cluster; this chart does not install either. |
+| httpRoute.hostnames | list | `[]` | Hostnames the HTTPRoute matches |
+| httpRoute.parentRefs | list | `[]` | Gateway(s) the HTTPRoute attaches to (required when enabled) |
+| httpRoute.rules | list | `[]` | Custom routing rules. When empty, all paths are routed to the application Service. |
 | image.pullPolicy | string | `"Always"` | Image pull policy |
 | image.repository | string | `"maykinmedia/application"` | Container image repository (required) |
 | image.tag | string | `"0.0.0"` | Image tag; defaults to .Chart.AppVersion when empty |
@@ -295,7 +322,7 @@ helm lint maykin-component
 | worker.autoscaling.targetMemoryUtilizationPercentage | int | `80` |  |
 | worker.command | string | `""` | Override the default worker start command |
 | worker.concurrency | int | `4` | Celery worker concurrency (number of child processes/threads) |
-| worker.enabled | bool | `true` | Enable the Celery worker deployment |
+| worker.enabled | bool | `false` | Enable the Celery worker deployment |
 | worker.label | string | `"celery"` | Label used to identify this worker (e.g. for celery queue routing) |
 | worker.livenessProbe.enabled | bool | `false` |  |
 | worker.livenessProbe.exec.command[0] | string | `"/app/liveness/liveness-probe.sh"` |  |

@@ -38,6 +38,25 @@ And is linted with:
 helm lint maykin-component
 ```
 
+## Exposing the application
+
+The chart can expose the application with a Kubernetes `Ingress` (`ingress.enabled`) or a Gateway API `HTTPRoute` (`httpRoute.enabled`). Both are disabled by default.
+
+The `HTTPRoute` attaches to an existing Gateway, set in `httpRoute.parentRefs`. The chart does not install the Gateway API CRDs, a Gateway controller or a `Gateway`; those are part of the cluster setup. Without custom `httpRoute.rules`, all paths are routed to the application Service.
+
+```yaml
+ingress:
+  enabled: false
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: my-gateway
+      namespace: gateway-system
+      sectionName: https
+  hostnames:
+    - application.gemeente.nl
+```
+
 ## Chart Dependencies
 
 {{ template "chart.requirementsSection" . }}
