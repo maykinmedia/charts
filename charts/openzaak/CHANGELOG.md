@@ -1,8 +1,10 @@
 # Changelog
 
-## 1.16.1 (2026-11-04)
+## 1.16.1 (2026-12-10)
 
+- Bumped the application version to 1.31.2
 - Upgrade `redis` to 8.10
+- The nginx image moved from `nginxinc/nginx-unprivileged` to `nginx/nginx-unprivileged`
 
 ## 1.16.0 (2026-10-29)
 
