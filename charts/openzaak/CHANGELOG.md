@@ -5,6 +5,7 @@
 - Bumped the application version to 1.31.2
 - Upgrade `redis` to 8.10
 - The nginx image moved from `nginxinc/nginx-unprivileged` to `nginx/nginx-unprivileged`
+  **Upgrade note**: if you pin `nginx.image.tag` to a tag that doesn't exist in `nginx/nginx-unprivileged`, pick a newer tag or keep the old repository with `nginx.image.repository: nginxinc/nginx-unprivileged`.
 
 ## 1.16.0 (2026-10-29)
 
