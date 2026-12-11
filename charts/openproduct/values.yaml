@@ -400,7 +400,9 @@ worker:
     behaviour: {}
 
 flower:
-  enabled: true
+  # -- Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks,
+  # and has no authentication unless configured. When you enable it, set the `FLOWER_BASIC_AUTH` environment variable (format `user:password`) through `extraEnvVars`, preferably from a Secret.
+  enabled: false
   replicaCount: 1
   podLabels: {}
   livenessProbe:

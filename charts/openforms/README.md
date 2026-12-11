@@ -203,7 +203,7 @@ The static file serving feature uses the existing media PVC with subPaths to org
 | extraVerifyCerts | string | `""` |  |
 | extraVolumeMounts | list | `[]` |  |
 | extraVolumes | list | `[]` |  |
-| flower.enabled | bool | `true` |  |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`). |
 | flower.extraVolumeMounts | list | `[]` |  |
 | flower.extraVolumes | list | `[]` |  |
 | flower.livenessProbe.failureThreshold | int | `6` |  |

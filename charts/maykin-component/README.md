@@ -135,7 +135,7 @@ httpRoute:
 | flower.autoscaling.minReplicas | int | `1` |  |
 | flower.autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | flower.autoscaling.targetMemoryUtilizationPercentage | int | `80` |  |
-| flower.enabled | bool | `false` | Enable the Flower (Celery monitoring UI) deployment |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set the `FLOWER_BASIC_AUTH` environment variable (format `user:password`) through `extraEnvVars`, preferably from a Secret. |
 | flower.livenessProbe.failureThreshold | int | `6` |  |
 | flower.livenessProbe.initialDelaySeconds | int | `60` |  |
 | flower.livenessProbe.periodSeconds | int | `10` |  |

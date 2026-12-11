@@ -171,7 +171,7 @@ Flower exposes an HTTP endpoint that can be used to verify that the service is u
 | extraIngress | list | `[]` | Specify extra ingresses, for example if you have multiple ingress classes |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
-| flower.enabled | bool | `true` |  |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set the `FLOWER_BASIC_AUTH` environment variable (format `user:password`) through `extraEnvVars`, preferably from a Secret. |
 | flower.livenessProbe.failureThreshold | int | `10` |  |
 | flower.livenessProbe.initialDelaySeconds | int | `120` |  |
 | flower.livenessProbe.periodSeconds | int | `10` |  |
