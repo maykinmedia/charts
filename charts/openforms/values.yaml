@@ -616,7 +616,9 @@ nginx:
     enabled: true
 
 flower:
-  enabled: true
+  # -- Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks,
+  # and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`).
+  enabled: false
   replicaCount: 1
   podLabels: {}
   livenessProbe:

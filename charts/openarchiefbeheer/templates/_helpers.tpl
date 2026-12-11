@@ -161,37 +161,6 @@ app.kubernetes.io/name: {{ include "openarchiefbeheer.workerName" . }}
 {{- end }}
 
 {{/*
-Create a name for Flower
-We truncate at 56 chars in order to provide space for the "-flower" suffix
-*/}}
-{{- define "openarchiefbeheer.flowerName" -}}
-{{ include "openarchiefbeheer.name" . | trunc 56 | trimSuffix "-" }}-flower
-{{- end }}
-
-{{/*
-Create a default fully qualified name for Flower.
-We truncate at 56 chars in order to provide space for the "-flower" suffix
-*/}}
-{{- define "openarchiefbeheer.flowerFullname" -}}
-{{ include "openarchiefbeheer.fullname" . | trunc 56 | trimSuffix "-" }}-flower
-{{- end }}
-
-{{/*
-Flower labels
-*/}}
-{{- define "openarchiefbeheer.flowerLabels" -}}
-{{ include "openarchiefbeheer.commonLabels" . }}
-{{ include "openarchiefbeheer.flowerSelectorLabels" . }}
-{{- end }}
-
-{{/*
-Flower selector labels
-*/}}
-{{- define "openarchiefbeheer.flowerSelectorLabels" -}}
-app.kubernetes.io/name: {{ include "openarchiefbeheer.flowerName" . }}
-{{- end }}
-
-{{/*
 Ingress annotations
 */}}
 {{- define "openarchiefbeheer.ingress.annotations" -}}

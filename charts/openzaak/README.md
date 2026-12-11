@@ -157,7 +157,7 @@ You can find more information in the Open Zaak documentation for both the [Azure
 | extraVerifyCerts | string | `""` |  |
 | extraVolumeMounts | list | `[]` |  |
 | extraVolumes | list | `[]` |  |
-| flower.enabled | bool | `true` |  |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`). |
 | flower.livenessProbe.failureThreshold | int | `10` |  |
 | flower.livenessProbe.initialDelaySeconds | int | `120` |  |
 | flower.livenessProbe.periodSeconds | int | `10` |  |
