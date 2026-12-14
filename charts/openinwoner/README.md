@@ -2,7 +2,7 @@
 
 Platform voor gemeenten en overheden om producten inzichtelijker en toegankelijker te maken voor inwoners.
 
-![Version: 2.7.1-rc.1](https://img.shields.io/badge/Version-2.7.1--rc.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.5.0](https://img.shields.io/badge/AppVersion-2.5.0-informational?style=flat-square)
+![Version: 2.8.0-rc.1](https://img.shields.io/badge/Version-2.8.0--rc.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.5.0](https://img.shields.io/badge/AppVersion-2.5.0-informational?style=flat-square)
 
 ## Introduction
 
@@ -340,6 +340,13 @@ The value of the `DSN` is considered sensitive, so it should be handled as a sec
 | nginx.config.proxyReadTimeoutSeconds | int | `300` |  |
 | nginx.config.reportingApiRateLimit | object | `{"burst":10,"clientMaxBodySize":"64k","enabled":true,"key":"$binary_remote_addr","rate":"10r/m"}` | Rate limit the Reporting API endpoint (/api/reporting-api/), which accepts unauthenticated requests. Requires openinwoner version 2.5.0 or higher. |
 | nginx.config.reportingApiRateLimit.key | string | `"$binary_remote_addr"` | Key the requests are limited by. Note that behind an ingress controller $binary_remote_addr is the address of the controller, which makes the limit apply to all clients together. |
+| nginx.config.securityHeaders | object | `{"mediaContentSecurityPolicy":"default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; sandbox","mediaDownloadExtensions":["html","htm","xhtml","xml","svg"],"mediaEnabled":true,"permissionsPolicy":"accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()","referrerPolicy":"same-origin","staticContentSecurityPolicy":"default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';","staticEnabled":true,"strictTransportSecurity":"max-age=31536000","xContentTypeOptions":"nosniff","xFrameOptions":"DENY"}` | Security headers added to the responses for /static and /media. Set a header to an empty string to omit it. |
+| nginx.config.securityHeaders.mediaContentSecurityPolicy | string | `"default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; sandbox"` | Content-Security-Policy for /media. Stricter than for /static, because /media holds files uploaded by users: `sandbox` stops an uploaded HTML or SVG file from running scripts or reading the cookies of the site. |
+| nginx.config.securityHeaders.mediaDownloadExtensions | list | `["html","htm","xhtml","xml","svg"]` | File extensions in /media that are sent as a download (`Content-Disposition: attachment`) instead of being opened in the browser. Requires `mediaEnabled`. Set to an empty list to disable. |
+| nginx.config.securityHeaders.mediaEnabled | bool | `true` | Add the headers configured in `nginx.config.securityHeaders` to responses for /media, with `mediaContentSecurityPolicy` as the Content-Security-Policy. |
+| nginx.config.securityHeaders.staticContentSecurityPolicy | string | `"default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"` | Content-Security-Policy for /static |
+| nginx.config.securityHeaders.staticEnabled | bool | `true` | Add the headers configured in `nginx.config.securityHeaders` to responses for /static, with `staticContentSecurityPolicy` as the Content-Security-Policy. Headers with the same name set by the application, and the deprecated X-XSS-Protection header, are removed. |
+| nginx.config.securityHeaders.strictTransportSecurity | string | `"max-age=31536000"` | Only takes effect when the site is served over HTTPS (e.g. TLS terminated at the ingress). To use the HSTS preload list, set it to "max-age=31536000; includeSubDomains; preload" (applies to all subdomains) and submit the domain at https://hstspreload.org |
 | nginx.extraVolumeMounts | list | `[]` |  |
 | nginx.extraVolumes | list | `[]` |  |
 | nginx.image.pullPolicy | string | `"IfNotPresent"` |  |

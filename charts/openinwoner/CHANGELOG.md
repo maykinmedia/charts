@@ -1,7 +1,25 @@
 # Changelog
 
-## 2.7.1 (2026-11-04)
+## 2.8.0-rc.1 (2026-12-14)
 
+**Upgrade notes**
+
+The bundled nginx now adds security headers to `/static` and `/media` by default.
+Files in `/media` can no longer be shown in an iframe (`X-Frame-Options: DENY`),
+and html, htm, xhtml, xml and svg files in `/media` are downloaded instead of
+opened in the browser when their URL is visited directly. Images used in `<img>`
+tags are not affected. To keep the old behaviour, set
+`nginx.config.securityHeaders.staticEnabled` and
+`nginx.config.securityHeaders.mediaEnabled` to `false`.
+
+**Changes**
+
+- Added `nginx.config.securityHeaders` to add X-Frame-Options,
+  Content-Security-Policy, Permissions-Policy, X-Content-Type-Options,
+  Referrer-Policy and Strict-Transport-Security to `/static` and `/media`.
+  `/media` gets a stricter Content-Security-Policy
+  (`mediaContentSecurityPolicy`), and the extensions in `mediaDownloadExtensions`
+  are sent with `Content-Disposition: attachment`.
 - Upgrade `redis` to 8.10
 
 ## 2.7.0 (2026-11-03)
