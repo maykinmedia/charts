@@ -275,3 +275,24 @@ Usage:
         {{- tpl (.value | toYaml) .context }}
     {{- end }}
 {{- end -}}
+
+{{/*
+Security headers for the nginx /static and /media locations. Headers with an empty value are omitted.
+Usage:
+{{ include "openinwoner.nginxSecurityHeaders" (dict "contentSecurityPolicy" $csp "context" $) }}
+*/}}
+{{- define "openinwoner.nginxSecurityHeaders" -}}
+{{- $config := .context.Values.nginx.config.securityHeaders -}}
+{{- $headers := list
+  (list "X-Frame-Options" $config.xFrameOptions)
+  (list "Content-Security-Policy" .contentSecurityPolicy)
+  (list "Permissions-Policy" $config.permissionsPolicy)
+  (list "X-Content-Type-Options" $config.xContentTypeOptions)
+  (list "Referrer-Policy" $config.referrerPolicy)
+  (list "Strict-Transport-Security" $config.strictTransportSecurity) -}}
+{{- range $headers }}
+{{- if index . 1 }}
+add_header {{ index . 0 }} {{ index . 1 | quote }} always;
+{{- end }}
+{{- end }}
+{{- end }}
