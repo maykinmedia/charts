@@ -3490,6 +3490,39 @@ entries:
   openinwoner:
   - apiVersion: v2
     appVersion: 2.5.0
+    created: "2026-12-14T15:36:54.562877923Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.1
+    - name: eck-operator
+      repository: https://helm.elastic.co
+      tags:
+      - eck-operator.enabled
+      version: 3.2.0
+    - name: eck-elasticsearch
+      repository: https://helm.elastic.co
+      tags:
+      - eck-elasticsearch.enabled
+      version: 0.17.0
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    description: Platform voor gemeenten en overheden om producten inzichtelijker
+      en toegankelijker te maken voor inwoners.
+    digest: 9a0e6a5bc791d10d77260305c496957ebadde95f0a54603738ea85900a646b3a
+    icon: https://docs.openinwoner.nl/en/latest/_static/logo.png
+    name: openinwoner
+    type: application
+    urls:
+    - https://github.com/maykinmedia/charts/releases/download/openinwoner-2.8.0-rc.1/openinwoner-2.8.0-rc.1.tgz
+    version: 2.8.0-rc.1
+  - apiVersion: v2
+    appVersion: 2.5.0
     created: "2026-11-10T10:10:30.035655633Z"
     dependencies:
     - name: redis
@@ -10042,4 +10075,4 @@ entries:
     urls:
     - https://github.com/maykinmedia/charts/releases/download/referentielijsten-0.1.0/referentielijsten-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T14:48:59.90385138Z"
+generated: "2026-12-14T15:36:54.564731141Z"
