@@ -489,6 +489,9 @@ settings:
   # -- Timeout in seconds for cached ZGW zaken requests. Leave empty to use the application default.
   cacheZgwZakenTimeout: ""
 
+  # -- Show eSuite-specific fields in the ZaakStatusType admin.
+  zgwAdminShowEsuiteCompatNaam: true
+
   # -- The Celery queue used for cache seeding tasks. Defaults to the low-latency worker queue.
   cacheSeedingQueue: ""
 
