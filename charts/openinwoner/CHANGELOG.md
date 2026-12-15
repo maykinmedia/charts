@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.2 (2026-12-15)
+
+- Removed `style-src 'unsafe-inline'` from the default
+  `nginx.config.securityHeaders.mediaContentSecurityPolicy`, so it matches the
+  policy accepted in the pentest retest. If you set this value yourself, it is
+  not affected.
+
 ## 2.8.1 (2026-12-15)
 
 - Update Open Inwoner to `2.5.2`
