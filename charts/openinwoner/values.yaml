@@ -699,7 +699,7 @@ nginx:
       # -- Content-Security-Policy for /media. Stricter than for /static, because /media holds
       # files uploaded by users: `sandbox` stops an uploaded HTML or SVG file from running scripts
       # or reading the cookies of the site.
-      mediaContentSecurityPolicy: "default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; sandbox"
+      mediaContentSecurityPolicy: "default-src 'none'; img-src 'self' data:; media-src 'self'; frame-ancestors 'none'; sandbox"
       # -- File extensions in /media that are sent as a download (`Content-Disposition: attachment`)
       # instead of being opened in the browser. Requires `mediaEnabled`. Set to an empty list to disable.
       mediaDownloadExtensions:
