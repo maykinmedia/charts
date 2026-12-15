@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.8.1 (2026-12-15)
+
+- Update Open Inwoner to `2.5.2`
+- Added `settings.zgwAdminShowEsuiteCompatNaam` to set
+  `ZGW_ADMIN_SHOW_ESUITE_COMPAT_NAAM`, which shows eSuite-specific fields in the
+  ZaakStatusType admin. Defaults to `true`, the same as the application default,
+  so nothing changes unless it is set to `false`.
+
 ## 2.8.0 (2026-12-14)
 
 **Upgrade notes**
