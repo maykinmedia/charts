@@ -3,7 +3,7 @@
 
 ## UNRELEASED
 
-- Documented `flower.enabled` (still `false` by default) and how to protect Flower with `settings.flower.basicAuth`. See [#521](https://github.com/maykinmedia/charts/issues/521).
+- Documented `flower.enabled` and how to protect Flower with `settings.flower.basicAuth`.
 
 ## 2.2.0 (2026-11-04)
 
