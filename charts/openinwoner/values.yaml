@@ -489,6 +489,9 @@ settings:
   # -- Timeout in seconds for cached ZGW zaken requests. Leave empty to use the application default.
   cacheZgwZakenTimeout: ""
 
+  # -- Show eSuite-specific fields in the ZaakStatusType admin.
+  zgwAdminShowEsuiteCompatNaam: true
+
   # -- The Celery queue used for cache seeding tasks. Defaults to the low-latency worker queue.
   cacheSeedingQueue: ""
 
@@ -683,6 +686,38 @@ nginx:
       rate: 10r/m
       burst: 10
       clientMaxBodySize: 64k
+    # -- Security headers added to the responses for /static and /media. Set a header
+    # to an empty string to omit it.
+    securityHeaders:
+      # -- Add the headers configured in `nginx.config.securityHeaders` to responses for /static,
+      # with `staticContentSecurityPolicy` as the Content-Security-Policy. Headers with the same
+      # name set by the application, and the deprecated X-XSS-Protection header, are removed.
+      staticEnabled: true
+      # -- Add the headers configured in `nginx.config.securityHeaders` to responses for /media,
+      # with `mediaContentSecurityPolicy` as the Content-Security-Policy.
+      mediaEnabled: true
+      # -- Content-Security-Policy for /media. Stricter than for /static, because /media holds
+      # files uploaded by users: `sandbox` stops an uploaded HTML or SVG file from running scripts
+      # or reading the cookies of the site.
+      mediaContentSecurityPolicy: "default-src 'none'; img-src 'self' data:; media-src 'self'; frame-ancestors 'none'; sandbox"
+      # -- File extensions in /media that are sent as a download (`Content-Disposition: attachment`)
+      # instead of being opened in the browser. Requires `mediaEnabled`. Set to an empty list to disable.
+      mediaDownloadExtensions:
+        - html
+        - htm
+        - xhtml
+        - xml
+        - svg
+      xFrameOptions: DENY
+      # -- Content-Security-Policy for /static
+      staticContentSecurityPolicy: "default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+      permissionsPolicy: "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+      xContentTypeOptions: nosniff
+      referrerPolicy: same-origin
+      # -- Only takes effect when the site is served over HTTPS (e.g. TLS terminated at the ingress).
+      # To use the HSTS preload list, set it to "max-age=31536000; includeSubDomains; preload"
+      # (applies to all subdomains) and submit the domain at https://hstspreload.org
+      strictTransportSecurity: "max-age=31536000"
   # extraVolumes Optionally specify extra list of additional volumes
   # e.g:
   # extraVolumes:

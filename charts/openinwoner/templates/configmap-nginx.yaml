@@ -25,6 +25,16 @@ data:
     {{- end }}
     {{- end }}
 
+    {{- with .Values.nginx.config.securityHeaders }}
+    {{- if and .mediaEnabled .mediaDownloadExtensions }}
+
+    map $uri $media_content_disposition {
+        default "";
+        "~*\.({{ join "|" .mediaDownloadExtensions }})$" attachment;
+    }
+    {{- end }}
+    {{- end }}
+
     server {
         listen 8080 default_server;
         server_name {{ .Values.settings.allowedHosts  | replace "," " "}} localhost;
@@ -90,7 +100,34 @@ data:
             return 200 'OK';
         }
 
-      location /media {
-          alias /app/media/;
-      }
+        {{- if .Values.nginx.config.securityHeaders.staticEnabled }}
+
+        location /static {
+            include conf.d/proxy;
+            {{- if .Values.nginx.config.basicAuth.enabled }}
+            auth_basic "{{ include "openinwoner.fullname" . }}";
+            auth_basic_user_file /etc/.basicauth/.basicauth;
+            {{- end }}
+            proxy_hide_header X-Frame-Options;
+            proxy_hide_header Content-Security-Policy;
+            proxy_hide_header Permissions-Policy;
+            proxy_hide_header X-Content-Type-Options;
+            proxy_hide_header Referrer-Policy;
+            proxy_hide_header Strict-Transport-Security;
+            proxy_hide_header X-XSS-Protection;
+            {{- include "openinwoner.nginxSecurityHeaders" (dict "contentSecurityPolicy" .Values.nginx.config.securityHeaders.staticContentSecurityPolicy "context" $) | nindent 12 }}
+        }
+        {{- end }}
+
+        location /media {
+            alias /app/media/;
+            {{- with .Values.nginx.config.securityHeaders }}
+            {{- if .mediaEnabled }}
+            {{- include "openinwoner.nginxSecurityHeaders" (dict "contentSecurityPolicy" .mediaContentSecurityPolicy "context" $) | nindent 12 }}
+            {{- if .mediaDownloadExtensions }}
+            add_header Content-Disposition $media_content_disposition always;
+            {{- end }}
+            {{- end }}
+            {{- end }}
+        }
     }

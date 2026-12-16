@@ -100,6 +100,7 @@ data:
   {{- if .Values.settings.cacheZgwZakenTimeout }}
   CACHE_ZGW_ZAKEN_TIMEOUT: {{ .Values.settings.cacheZgwZakenTimeout | toString | quote }}
   {{- end }}
+  ZGW_ADMIN_SHOW_ESUITE_COMPAT_NAAM: {{ if .Values.settings.zgwAdminShowEsuiteCompatNaam }}"True"{{ else }}"False"{{ end }}
   CACHE_SEEDING_QUEUE: {{ .Values.settings.cacheSeedingQueue | default .Values.lowLatencyWorker.queue | toString | quote }}
   ENABLE_INTERACTIVE_CHECKS: {{ if .Values.settings.enableInteractiveChecks }}"True"{{ else }}"False"{{ end }}
   SHOW_ENVIRONMENT: {{ if .Values.settings.showLabelEnvironment }}"True"{{ else }}"False"{{ end }}
