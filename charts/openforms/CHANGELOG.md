@@ -2,7 +2,9 @@
 
 ## UNRELEASED
 
-- Flower, the Celery monitoring UI, is now disabled by default (`flower.enabled: false`). Flower can revoke and terminate tasks, and has no authentication unless configured, so running it is now opt-in. See [#521](https://github.com/maykinmedia/charts/issues/521).
+- [`#521`][#521] Flower, the Celery monitoring UI, is now disabled by default (`flower.enabled: false`). Flower can revoke and terminate tasks, and has no authentication unless configured, so running it is now opt-in.
+
+[#521]: https://github.com/maykinmedia/charts/issues/521
 
   **Breaking changes**:
 
