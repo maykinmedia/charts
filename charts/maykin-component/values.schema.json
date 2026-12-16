@@ -580,6 +580,12 @@
         "environment": {
           "type": "string"
         },
+        "flower": {
+          "type": "object",
+          "properties": {
+            "basicAuth": { "type": "string" }
+          }
+        },
         "elasticapm": {
           "type": "object",
           "properties": {

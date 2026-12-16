@@ -2,7 +2,7 @@
 
 ## UNRELEASED
 
-- Removed the unused `flower` values and Flower template helpers. This chart has never deployed Flower, so setting these values had no effect. See [#521](https://github.com/maykinmedia/charts/issues/521).
+- Removed the unused `flower` values and Flower template helpers. This chart has never deployed Flower, so setting these values had no effect.
 
 ## 2.1.1 (2026-11-04)
 

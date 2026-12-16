@@ -58,7 +58,7 @@ Maykin Common Ground components
 | opennotificaties.extraVerifyCerts | string | `""` | Path to extra certificates or CA (root) certificates, comma seperated Warning, If the file does not exist the pod(s) will not start |
 | opennotificaties.extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts |
 | opennotificaties.extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
-| opennotificaties.flower.enabled | bool | `true` |  |
+| opennotificaties.flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `opennotificaties.settings.flower.basicAuth` (format `user:password`). |
 | opennotificaties.flower.livenessProbe.failureThreshold | int | `6` |  |
 | opennotificaties.flower.livenessProbe.initialDelaySeconds | int | `60` |  |
 | opennotificaties.flower.livenessProbe.periodSeconds | int | `10` |  |
@@ -240,7 +240,7 @@ Maykin Common Ground components
 | openzaak.extraVerifyCerts | string | `""` |  |
 | openzaak.extraVolumeMounts | list | `[]` |  |
 | openzaak.extraVolumes | list | `[]` |  |
-| openzaak.flower.enabled | bool | `true` |  |
+| openzaak.flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `openzaak.settings.flower.basicAuth` (format `user:password`). |
 | openzaak.flower.livenessProbe.failureThreshold | int | `6` |  |
 | openzaak.flower.livenessProbe.initialDelaySeconds | int | `60` |  |
 | openzaak.flower.livenessProbe.periodSeconds | int | `10` |  |
