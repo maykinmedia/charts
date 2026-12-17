@@ -1022,7 +1022,7 @@ entries:
   openarchiefbeheer:
   - apiVersion: v2
     appVersion: 2.0.0
-    created: "2026-12-11T14:48:57.039911463Z"
+    created: "2026-12-17T10:35:39.426892707Z"
     dependencies:
     - name: redis
       repository: https://charts.bitnami.com/bitnami
@@ -1036,7 +1036,7 @@ entries:
       version: 2.31.4
     description: Opstellen, beheren en uitvoeren van vernietigingslijsten, voor gebruik
       met Zaakgericht werken
-    digest: 48e6363c4f9a4a1c6116c2785f2b99afa07225220c43c0b790193d69aa85d33e
+    digest: cab914864c514cf0be7db7f9cd9d21cf29fafce36cd625d6fa318133ad1b5661
     name: openarchiefbeheer
     type: application
     urls:
@@ -1147,6 +1147,28 @@ entries:
     description: Opstellen, beheren en uitvoeren van vernietigingslijsten, voor gebruik
       met Zaakgericht werken
     digest: e09a72b01f8b068ec71d6997967287e996c8abaea83ad6894b7b8c3e2e9b776a
+    name: openarchiefbeheer
+    type: application
+    urls:
+    - https://github.com/maykinmedia/charts/releases/download/openarchiefbeheer-2.1.1-rc.1/openarchiefbeheer-2.1.1-rc.1.tgz
+    version: 2.1.1-rc.1
+  - apiVersion: v2
+    appVersion: 2.0.0
+    created: "2026-12-11T14:48:57.039911463Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.1
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    description: Opstellen, beheren en uitvoeren van vernietigingslijsten, voor gebruik
+      met Zaakgericht werken
+    digest: 48e6363c4f9a4a1c6116c2785f2b99afa07225220c43c0b790193d69aa85d33e
     name: openarchiefbeheer
     type: application
     urls:
@@ -5572,6 +5594,28 @@ entries:
     version: 1.14.3-rc.1
   - apiVersion: v2
     appVersion: 2.18.1
+    created: "2026-12-17T10:35:39.984004575Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.1
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    description: Project dat de Klantinteracties API | https://vng-realisatie.github.io/gemma-zaken/standaard/klantinteracties/index
+      en Contactgegevens API in een enkele applicatie combineert.
+    digest: 8786d9a95a3815c4ba10498ae0b3152b2f669cc34d35a427173a9e919ab21062
+    name: openklant
+    type: application
+    urls:
+    - https://github.com/maykinmedia/charts/releases/download/openklant-1.14.3-rc.1/openklant-1.14.3-rc.1.tgz
+    version: 1.14.3-rc.1
+  - apiVersion: v2
+    appVersion: 2.18.1
     created: "2026-09-25T08:57:14.604753981Z"
     dependencies:
     - name: redis
@@ -6608,6 +6652,27 @@ entries:
       version: 2.31.4
     description: API voor het routeren van notificaties
     digest: ddd060b1d0bbbf65fd25d3aa43caa89e1986f8b69c2e1fb0eb17b2ae48005a5c
+    name: opennotificaties
+    type: application
+    urls:
+    - https://github.com/maykinmedia/charts/releases/download/opennotificaties-2.2.0-rc.2/opennotificaties-2.2.0-rc.2.tgz
+    version: 2.2.0-rc.2
+  - apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-17T10:35:40.274970804Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.1
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    description: API voor het routeren van notificaties
+    digest: c063bbdd7470c08090ae986c2f549a44d9bbdadef97887e3e4becf6a38240b6d
     name: opennotificaties
     type: application
     urls:
@@ -8046,6 +8111,27 @@ entries:
     version: 1.3.0-rc.2
   - apiVersion: v2
     appVersion: 4.3.0
+    created: "2026-12-17T10:35:40.602872577Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.1
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    description: API for managing objects that belong to a specific object type
+    digest: de32eede42748e77e8701d8d6aa37af41cef84789855ad81149c4eff7e6d0279
+    name: openobject
+    type: application
+    urls:
+    - https://github.com/maykinmedia/charts/releases/download/openobject-1.3.0-rc.2/openobject-1.3.0-rc.2.tgz
+    version: 1.3.0-rc.2
+  - apiVersion: v2
+    appVersion: 4.3.0
     created: "2026-10-28T10:17:00.360645634Z"
     dependencies:
     - name: redis
@@ -8261,7 +8347,7 @@ entries:
   openproduct:
   - apiVersion: v2
     appVersion: 1.9.0
-    created: "2026-12-11T14:48:59.090876132Z"
+    created: "2026-12-17T10:35:40.888546867Z"
     dependencies:
     - name: redis
       repository: https://charts.bitnami.com/bitnami
@@ -8278,7 +8364,7 @@ entries:
       version: 2.31.4
     description: Open Product is een applicatie waarin producttypen en producten op
       een enkele plek kunnen worden beheerd.
-    digest: b95b5e57c2dd85374849a5535566debdb23139288def3f368b7ccc828cf8dce7
+    digest: 55bb228b1d390a2d3b2ade4ad2143c53acc9f40c385e8be61d9e0b50138ef40a
     name: openproduct
     type: application
     urls:
@@ -8354,6 +8440,31 @@ entries:
     description: Open Product is een applicatie waarin producttypen en producten op
       een enkele plek kunnen worden beheerd.
     digest: 1808a232c49ab3aad71f3937f5d03380b54701edf8b60f75ad7c437f32682b69
+    name: openproduct
+    type: application
+    urls:
+    - https://github.com/maykinmedia/charts/releases/download/openproduct-0.5.2-rc.1/openproduct-0.5.2-rc.1.tgz
+    version: 0.5.2-rc.1
+  - apiVersion: v2
+    appVersion: 1.9.0
+    created: "2026-12-11T14:48:59.090876132Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.1
+    - name: maykin-utils-lib
+      repository: https://maykinmedia.github.io/charts/
+      version: 0.2.1
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    description: Open Product is een applicatie waarin producttypen en producten op
+      een enkele plek kunnen worden beheerd.
+    digest: b95b5e57c2dd85374849a5535566debdb23139288def3f368b7ccc828cf8dce7
     name: openproduct
     type: application
     urls:
@@ -10174,4 +10285,4 @@ entries:
     urls:
     - https://github.com/maykinmedia/charts/releases/download/referentielijsten-0.1.0/referentielijsten-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-15T16:47:09.436031708Z"
+generated: "2026-12-17T10:35:41.153472646Z"
