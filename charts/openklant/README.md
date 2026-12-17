@@ -103,7 +103,7 @@ Also note that for the liveness probe we use a script to be able to determine th
 | extraIngress | list | `[]` | Specify extra ingresses, for example if you have multiple ingress classes |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
-| flower.enabled | bool | `true` |  |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`). |
 | flower.extraVolumeMounts | list | `[]` |  |
 | flower.extraVolumes | list | `[]` |  |
 | flower.livenessProbe.failureThreshold | int | `10` |  |
@@ -239,6 +239,7 @@ Also note that for the liveness probe we use a script to be able to determine th
 | settings.email.username | string | `""` |  |
 | settings.enableCloudEvents | bool | `false` |  |
 | settings.environment | string | `""` | sets the 'ENVIRONMENT' variable |
+| settings.flower.basicAuth | string | `""` | Credentials for Flower's basic authentication (format `user:password`), stored in the chart's Secret as `FLOWER_BASIC_AUTH`. When you use `existingSecret`, add the `FLOWER_BASIC_AUTH` key to that Secret instead. |
 | settings.isHttps | bool | `true` |  |
 | settings.logLevel | string | `"INFO"` |  |
 | settings.logOutgoingRequestsDBSave | bool | `false` | Whether or not outgoing request logs should always be saved to the database. Defaults to: False. |

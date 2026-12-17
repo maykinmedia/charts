@@ -135,7 +135,7 @@ httpRoute:
 | flower.autoscaling.minReplicas | int | `1` |  |
 | flower.autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | flower.autoscaling.targetMemoryUtilizationPercentage | int | `80` |  |
-| flower.enabled | bool | `false` | Enable the Flower (Celery monitoring UI) deployment |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`). |
 | flower.livenessProbe.failureThreshold | int | `6` |  |
 | flower.livenessProbe.initialDelaySeconds | int | `60` |  |
 | flower.livenessProbe.periodSeconds | int | `10` |  |
@@ -274,6 +274,7 @@ httpRoute:
 | settings.email.username | string | `""` |  |
 | settings.environment | string | `""` | Sets the 'ENVIRONMENT' variable (e.g. staging, production) |
 | settings.extraSettings | object | `{}` | Extra arbitrary key/value environment variables injected as Django settings |
+| settings.flower.basicAuth | string | `""` | Credentials for Flower's basic authentication (format `user:password`), stored in the chart's Secret as `FLOWER_BASIC_AUTH`. When you use `existingSecret`, add the `FLOWER_BASIC_AUTH` key to that Secret instead. |
 | settings.isHttps | bool | `true` | Whether the app is served over HTTPS (affects secure cookie / redirect settings) |
 | settings.logging.level | string | `""` | Root log level (e.g. DEBUG, INFO, WARNING) |
 | settings.logging.outgoingRequests | bool | `false` | Log outgoing requests |

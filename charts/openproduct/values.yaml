@@ -253,6 +253,11 @@ settings:
   # -- sets the 'ENVIRONMENT' variable
   environment: ""
 
+  flower:
+    # -- Credentials for Flower's basic authentication (format `user:password`), stored in the chart's Secret as `FLOWER_BASIC_AUTH`.
+    # When you use `existingSecret`, add the `FLOWER_BASIC_AUTH` key to that Secret instead.
+    basicAuth: ""
+
   elasticapm:
     url: ""
     token: ""
@@ -400,7 +405,9 @@ worker:
     behaviour: {}
 
 flower:
-  enabled: true
+  # -- Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks,
+  # and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`).
+  enabled: false
   replicaCount: 1
   podLabels: {}
   livenessProbe:

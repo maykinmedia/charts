@@ -144,7 +144,7 @@ Flower exposes an HTTP endpoint that can be used to verify that the service is u
 | extraVerifyCerts | string | `""` | Path to extra certificates or CA (root) certificates, comma seperated Warning, If the file does not exist the pod(s) will not start |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
-| flower.enabled | bool | `false` |  |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`). |
 | flower.livenessProbe.failureThreshold | int | `10` |  |
 | flower.livenessProbe.initialDelaySeconds | int | `120` |  |
 | flower.livenessProbe.periodSeconds | int | `10` |  |

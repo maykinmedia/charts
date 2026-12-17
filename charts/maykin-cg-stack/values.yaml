@@ -363,7 +363,9 @@ openzaak:
     resources: {}
 
   flower:
-    enabled: true
+    # -- Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks,
+    # and has no authentication unless configured. When you enable it, set `openzaak.settings.flower.basicAuth` (format `user:password`).
+    enabled: false
     replicaCount: 1
     podLabels: {}
     livenessProbe:
@@ -719,7 +721,9 @@ opennotificaties:
       targetMemoryUtilizationPercentage: 80
 
   flower:
-    enabled: true
+    # -- Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks,
+    # and has no authentication unless configured. When you enable it, set `opennotificaties.settings.flower.basicAuth` (format `user:password`).
+    enabled: false
     replicaCount: 1
     podLabels: {}
     livenessProbe:

@@ -171,7 +171,7 @@ Flower exposes an HTTP endpoint that can be used to verify that the service is u
 | extraIngress | list | `[]` | Specify extra ingresses, for example if you have multiple ingress classes |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
-| flower.enabled | bool | `true` |  |
+| flower.enabled | bool | `false` | Deploy Flower, the Celery monitoring UI. Disabled by default: Flower can revoke and terminate tasks, and has no authentication unless configured. When you enable it, set `settings.flower.basicAuth` (format `user:password`). |
 | flower.livenessProbe.failureThreshold | int | `10` |  |
 | flower.livenessProbe.initialDelaySeconds | int | `120` |  |
 | flower.livenessProbe.periodSeconds | int | `10` |  |
@@ -282,6 +282,7 @@ Flower exposes an HTTP endpoint that can be used to verify that the service is u
 | settings.email.username | string | `""` |  |
 | settings.enableCloudEvents | bool | `false` | Cloudevents |
 | settings.environment | string | `""` | sets the 'ENVIRONMENT' variable |
+| settings.flower.basicAuth | string | `""` | Credentials for Flower's basic authentication (format `user:password`), stored in the chart's Secret as `FLOWER_BASIC_AUTH`. When you use `existingSecret`, add the `FLOWER_BASIC_AUTH` key to that Secret instead. |
 | settings.isHttps | bool | `true` |  |
 | settings.jsonschemaUseFormatChecker | bool | `true` | Whether or not JSON Schema format validation for objects is enabled by default. Defaults to: True. |
 | settings.logLevel | string | `"INFO"` | Default value "INFO" ; Available values are CRITICAL, ERROR, WARNING, INFO and DEBUG |

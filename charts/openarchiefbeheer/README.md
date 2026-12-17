@@ -104,14 +104,6 @@ For this reason, Nginx adds CSP headers to responses where they are not already 
 | extraIngress | list | `[]` |  |
 | extraVolumeMounts | list | `[]` |  |
 | extraVolumes | list | `[]` |  |
-| flower.enabled | bool | `true` |  |
-| flower.livenessProbe | object | `{}` |  |
-| flower.podLabels | object | `{}` |  |
-| flower.readinessProbe | object | `{}` |  |
-| flower.replicaCount | int | `1` |  |
-| flower.resources | object | `{}` |  |
-| flower.service.port | int | `80` |  |
-| flower.service.type | string | `"ClusterIP"` |  |
 | fullnameOverride | string | `""` |  |
 | global.configuration.enabled | bool | `false` |  |
 | global.configuration.secrets | object | `{}` |  |

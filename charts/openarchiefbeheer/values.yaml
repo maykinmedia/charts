@@ -387,17 +387,6 @@ worker:
     targetCPUUtilizationPercentage: 80
     targetMemoryUtilizationPercentage: 80
 
-flower:
-  enabled: true
-  replicaCount: 1
-  podLabels: {}
-  service:
-    type: ClusterIP
-    port: 80
-  livenessProbe: {}
-  readinessProbe: {}
-  resources: {}
-
 beat:
   enabled: true
   replicaCount: 1

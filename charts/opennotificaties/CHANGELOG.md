@@ -1,6 +1,10 @@
 # Changelog
 
 
+## UNRELEASED
+
+- Documented `flower.enabled` and how to protect Flower with `settings.flower.basicAuth`.
+
 ## 2.2.0 (2026-11-04)
 
 - Bumped the application version to 1.17.0
